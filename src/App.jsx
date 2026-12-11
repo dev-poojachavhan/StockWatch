@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { WatchlistProvider } from "./context/WatchlistContext";
-import { ThemeToggle } from "./components/ThemeToggle";
+import { ThemeToggle } from "./Components/ThemeToggle";
 import { AnimatePresence, motion } from "framer-motion";
 import { Navbar } from "./components/Navbar";
 import { Dashboard } from "./pages/Dashboard";
