@@ -105,6 +105,10 @@ export const StockNews = ({ symbol }) => {
               <img
                 src={item.image_url}
                 alt={item.title}
+                referrerPolicy="no-referrer"
+                 onError={(e) => {
+      e.currentTarget.style.display = "none";
+    }}
                 className="
                  lg:w-[190px]
                  lg:min-h-[145px]

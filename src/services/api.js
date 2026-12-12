@@ -8,7 +8,7 @@ const CRYPTO_API_KEY = import.meta.env.VITE_TWELVE_CRYPTOSTOCKS_API_KEY;
 export const fetchStock = async (symbol) => {
   try {
     const res = await fetch(
-      `https://api.twelvedata.com/quote?symbol=${symbol}&apikey=${API_KEY}`,
+      `/api?provider=stock&symbol=${encodeURIComponent(symbol)}`,
     );
 
     const data = await res.json();
@@ -65,7 +65,7 @@ export const fetchPopularStocks = async (symbols) => {
   const symbolString = encodeURIComponent(symbols.join(","));
 
   const res = await fetch(
-    `https://api.twelvedata.com/quote?symbol=${symbolString}&apikey=${POPULAR_API_KEY}`,
+    `/api?provider=popular&symbol=${symbolString}`,
   );
 
   return await res.json();
@@ -76,7 +76,7 @@ export const fetchCryptoData = async (symbols) => {
   const symbolString = encodeURIComponent(symbols.join(","));
 
   const res = await fetch(
-    `https://api.twelvedata.com/quote?symbol=${symbolString}&apikey=${CRYPTO_API_KEY}`,
+    `/api?provider=crypto&symbol=${symbolString}`,
   );
 
   return await res.json();

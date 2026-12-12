@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { WatchlistProvider } from "./context/WatchlistContext";
 import { ThemeToggle } from "./Components/ThemeToggle";
 import { AnimatePresence, motion } from "framer-motion";
-import { Navbar } from "./components/Navbar";
+import { Navbar } from "./Components/Navbar";
 import { Dashboard } from "./pages/Dashboard";
 import { LandingPage } from "./pages/LandingPage";
 import { Toaster } from "react-hot-toast";
