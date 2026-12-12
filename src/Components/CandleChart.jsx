@@ -33,9 +33,9 @@ export const CandleChart = ({ stock, chartTheme }) => {
       MONTHLY: "1month",
     };
 
-    const res = await fetch(
-      `https://api.twelvedata.com/time_series?symbol=${symbol}&interval=${intervalMap[timeframe]}&apikey=${import.meta.env.VITE_TWELVE_API_KEY}`,
-    );
+   const res = await fetch(
+  `/api?provider=candles&symbol=${encodeURIComponent(symbol)}&interval=${intervalMap[timeframe]}`
+);
 
     const data = await res.json();
 

@@ -26,6 +26,16 @@ export async function onRequest({ request, env }) {
     target = `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(symbol)}&apikey=${env.TWELVE_POPULARSTOCKS_API_KEY}`;
   } else if (provider === "crypto") {
     target = `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(symbol)}&apikey=${env.TWELVE_CRYPTOSTOCKS_API_KEY}`;
+  } else if (provider === "candles") {
+    const interval = url.searchParams.get("interval");
+
+    const allowedIntervals = ["1day", "1week", "1month"];
+
+    if (!allowedIntervals.includes(interval)) {
+      return json({ error: "Invalid interval" }, 400);
+    }
+
+    target = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${interval}&apikey=${env.TWELVE_API_KEY}`;
   } else if (provider === "news") {
     target = `https://api.marketaux.com/v1/news/all?symbols=${encodeURIComponent(symbol)}&filter_entities=true&language=en&limit=3&api_token=${env.MARKETAUX_API_KEY}`;
   } else {
