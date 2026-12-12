@@ -1,4 +1,4 @@
-import { MarketTicker } from "../Components/landing/MarketTicker";
+import { MarketTicker } from "../Components/Landing/MarketTicker";
 import { SupportedMarkets } from "../Components/Landing/SupportedMarkets";
   import { fetchStock } from "../services/api";
   import { AnimatePresence,motion } from "framer-motion";
