@@ -1,5 +1,5 @@
-import { MarketTicker } from "../components/landing/MarketTicker";
-import { SupportedMarkets } from "../components/landing/SupportedMarkets";
+import { MarketTicker } from "../Components/landing/MarketTicker";
+import { SupportedMarkets } from "../Components/Landing/SupportedMarkets";
   import { fetchStock } from "../services/api";
   import { AnimatePresence,motion } from "framer-motion";
   import heroImage from "../assets/dashboard-preview.jpg";
